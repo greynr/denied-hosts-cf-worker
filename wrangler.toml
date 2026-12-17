@@ -1,5 +1,9 @@
-name = "default-denied-hosts"
-main = "src/index.js"
-compatibility_date = "2026-12-18"
-
-[vars]
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "denied-hosts-cf-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-08",
+  "observability": {
+    "enabled": true
+  }
+}
