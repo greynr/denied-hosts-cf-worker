@@ -14,7 +14,7 @@ Bind the Worker to the routes or hostnames where you want this guard to run. A W
 
 ## Configure additional denied hosts
 
-Optionally set `DENIED_HOSTS` in `wrangler.toml` as a JSON array. Entries are added to the built-in list:
+Optionally set `DENIED_HOSTS` in `wrangler.jsonc` as a JSON array. Entries are added to the built-in list:
 
 ```toml
 [vars]
