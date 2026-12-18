@@ -1,5 +1,4 @@
 const DEFAULT_DENIED_HOSTS = [
-  "cloudflare-hostname-guard.shawnhillary.workers.dev",
   "dns-cpanelfree-a.reaver.de5.net",
   "dns-cpanelfree-b.reaver.de5.net",
   "dns-infinityfree.reaver.de5.net",
@@ -21,6 +20,8 @@ const DEFAULT_DENIED_HOSTS = [
   "origin.repr.cc.cd",
   "origin.shawnhillary.my",
   "origin.zxen.dpdns.org",
+  "origin.greys.pp.ua",
+  "origin.shawn.pp.ua",
 ];
 
 function deniedHosts(env) {
