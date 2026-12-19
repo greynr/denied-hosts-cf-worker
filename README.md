@@ -29,3 +29,9 @@ Set `DENIED_HOSTS` under `vars` in `wrangler.jsonc` as a JSON-array string. Entr
 ```
 
 If the value is invalid, it is logged and ignored, and the built-in list still applies.
+
+## Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens a weekly PR grouping minor/patch devDependency updates, and monthly PRs for GitHub Actions. CI (`.github/workflows/ci.yml`) runs typecheck, tests and a deploy dry run on every PR, so you can merge safe updates with confidence.
+
+Minor and patch Dependabot PRs are auto-merged (squash) once CI passes (`.github/workflows/dependabot-automerge.yml`). Major updates need manual review. This requires a branch protection rule on `main` that requires the CI check, plus Settings → General → "Allow auto-merge".
