@@ -2,12 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "denied-hosts-cf-worker",
   "main": "src/index.ts",
-  "compatibility_date": "2026-06-08",
+  "compatibility_date": "2026-12-19",
+  "vars": {
+    "DENIED_HOSTS": "[]"
+  },
   "observability": {
     "enabled": true
   },
-    "workers_dev": false,
-    "routes": [
+  "workers_dev": false,
+  "routes": [
     { "pattern": "origin.cookie.us.ci/*", "zone_name": "cookie.us.ci" },
     { "pattern": "origin.pixel.kz.ci/*", "zone_name": "pixel.kz.ci" },
     { "pattern": "origin.pixels.de5.net/*", "zone_name": "pixels.de5.net" },
@@ -25,13 +28,13 @@
     { "pattern": "origin.rear.sryze.cc/*", "zone_name": "rear.sryze.cc" },
     { "pattern": "origin.greys.pp.ua/*", "zone_name": "greys.pp.ua" },
     { "pattern": "origin.shawn.pp.ua/*", "zone_name": "shawn.pp.ua" },
-    { "pattern": "dns-byethost.reaver.de5.net/*", "zone_name": "reaver.de5.net" }, 
+    { "pattern": "dns-byethost.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
     { "pattern": "dns-cpanelfree-a.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
     { "pattern": "dns-cpanelfree-b.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
     { "pattern": "dns-wasmer.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
     { "pattern": "dns-wasmer-a.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
     { "pattern": "dns-infinityfree.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
     { "pattern": "dns-lamanrasmi.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
-    { "pattern": "dns-x12hosting.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
+    { "pattern": "dns-x12hosting.reaver.de5.net/*", "zone_name": "reaver.de5.net" }
   ]
 }

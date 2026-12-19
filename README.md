@@ -2,25 +2,30 @@
 
 Cloudflare Worker that returns HTTP 403 for requests addressed to the configured denied hostnames and passes other requests through to their origin.
 
+## Develop
+
+```sh
+npm install
+npm run typecheck   # generates types, runs tsc
+npm test
+npm run dev
+```
+
 ## Deploy
 
 ```sh
-npm install --save-dev wrangler
 npx wrangler login
-npx wrangler deploy
+npm run deploy
 ```
 
-Bind the Worker to the routes or hostnames where you want this guard to run. A Worker cannot filter traffic for unrelated hostnames unless it is attached to their Cloudflare zone/routes.
+Bind the Worker to the routes or hostnames where you want this guard to run (see `routes` in `wrangler.jsonc`). A Worker cannot filter traffic for unrelated hostnames unless it is attached to their Cloudflare zone/routes. Every host in the built-in list should also have a route.
 
 ## Configure additional denied hosts
 
-Optionally set `DENIED_HOSTS` in `wrangler.jsonc` as a JSON array. Entries are added to the built-in list:
+Set `DENIED_HOSTS` under `vars` in `wrangler.jsonc` as a JSON-array string. Entries are added to the built-in list, and are case-insensitive and ignore a trailing dot:
 
-```toml
-[vars]
-DENIED_HOSTS = '["blocked.example.com"]'
+```jsonc
+"vars": { "DENIED_HOSTS": "[\"blocked.example.com\"]" }
 ```
 
-## GitHub
-
-Create a new GitHub repository, then run `git init`, commit these files, add the repository as `origin`, and push the `main` branch.
+If the value is invalid, it is logged and ignored, and the built-in list still applies.

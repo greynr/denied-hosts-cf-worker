@@ -1,14 +1,19 @@
 {
   "name": "denied-hosts-cf-worker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
+    "start": "wrangler dev",
     "deploy": "wrangler deploy",
-    "start": "wrangler dev"
+    "types": "wrangler types",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts"
   },
   "devDependencies": {
-    "wrangler": "latest"
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
   }
 }
