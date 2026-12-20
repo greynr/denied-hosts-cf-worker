@@ -29,6 +29,7 @@ export const DEFAULT_DENIED_HOSTS: readonly string[] = [
   "origin.zxen.dpdns.org",
   "origin.greys.pp.ua",
   "origin.shawn.pp.ua",
+  "origin.grey.fj.kg",
 ];
 
 /** Lowercase, trim, and drop a trailing root dot ("Host.Example.com." -> "host.example.com"). */
