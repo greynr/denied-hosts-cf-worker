@@ -4,14 +4,10 @@ export interface Env {
 }
 
 export const DEFAULT_DENIED_HOSTS: readonly string[] = [
-  "dns-cpanelfree-a.reaver.de5.net",
-  "dns-cpanelfree-b.reaver.de5.net",
   "dns-infinityfree.reaver.de5.net",
   "dns-lamanrasmi.reaver.de5.net",
   "dns-wasmer-a.reaver.de5.net",
   "dns-wasmer.reaver.de5.net",
-  "dns-x12hosting.reaver.de5.net",
-  "dns-byethost.reaver.de5.net",
   "origin.cookie.kz.ci",
   "origin.cookie.us.ci",
   "origin.ertt.de5.net",
