@@ -1,6 +1,6 @@
 export interface Env {
-  /** Optional JSON array of extra hostnames to deny, e.g. '["blocked.example.com"]'. */
-  DENIED_HOSTS?: string;
+  /** Extra hostnames to deny: an array, or a string containing a JSON array. */
+  DENIED_HOSTS?: string | string[];
 }
 
 export const DEFAULT_DENIED_HOSTS: readonly string[] = [
@@ -8,24 +8,25 @@ export const DEFAULT_DENIED_HOSTS: readonly string[] = [
   "dns-lamanrasmi.reaver.de5.net",
   "dns-wasmer-a.reaver.de5.net",
   "dns-wasmer.reaver.de5.net",
-  "origin.cookie.kz.ci",
-  "origin.cookie.us.ci",
-  "origin.ertt.de5.net",
-  "origin.grey.kz.ci",
-  "origin.grey.loc.cc",
-  "origin.greys.kz.ci",
-  "origin.melonn.xwx.me",
-  "origin.pixel.kz.ci",
-  "origin.pixels.de5.net",
-  "origin.readne.my",
-  "origin.rear.sryze.cc",
-  "origin.reaver.de5.net",
-  "origin.repr.cc.cd",
-  "origin.shawnhillary.my",
-  "origin.zxen.dpdns.org",
-  "origin.greys.pp.ua",
-  "origin.shawn.pp.ua",
-  "origin.grey.fj.kg",
+  "fallback.cookie.kz.ci",
+  "fallback.cookie.us.ci",
+  "fallback.ertt.de5.net",
+  "fallback.grey.fj.kg",
+  "fallback.grey.kz.ci",
+  "fallback.grey.loc.cc",
+  "fallback.greys.kz.ci",
+  "fallback.greys.pp.ua",
+  "fallback.melonn.xwx.me",
+  "fallback.pixel.kz.ci",
+  "fallback.pixels.de5.net",
+  "fallback.readne.my",
+  "fallback.rear.sryze.cc",
+  "fallback.reaver.de5.net",
+  "fallback.repr.cc.cd",
+  "fallback.shawn.name.my",
+  "fallback.shawn.pp.ua",
+  "fallback.shawnhillary.my",
+  "fallback.zxen.dpdns.org",
 ];
 
 /** Lowercase, trim, and drop a trailing root dot ("Host.Example.com." -> "host.example.com"). */
@@ -33,10 +34,21 @@ export function normalizeHost(host: string): string {
   return host.trim().toLowerCase().replace(/\.+$/, "");
 }
 
+/** Canonical form of a bare hostname, or null if it isn't one. */
+function parseHost(entry: unknown): string | null {
+  if (typeof entry !== "string" || /[\/\\:@?#]/.test(entry)) return null;
+  try {
+    return normalizeHost(new URL(`http://${entry.trim()}`).hostname) || null;
+  } catch {
+    return null;
+  }
+}
+
 const cache = new Map<string, Set<string>>();
 
 export function deniedHosts(env: Env): Set<string> {
-  const configured = env.DENIED_HOSTS ?? "";
+  const raw = env.DENIED_HOSTS ?? "";
+  const configured = typeof raw === "string" ? raw : JSON.stringify(raw);
   const cached = cache.get(configured);
   if (cached) return cached;
 
@@ -44,12 +56,11 @@ export function deniedHosts(env: Env): Set<string> {
   if (configured.trim()) {
     try {
       const parsed: unknown = JSON.parse(configured);
-      if (!Array.isArray(parsed) || !parsed.every((h) => typeof h === "string")) {
-        throw new Error("DENIED_HOSTS must be a JSON array of hostnames");
-      }
-      for (const h of parsed as string[]) {
-        const n = normalizeHost(h);
-        if (n) hosts.add(n);
+      if (!Array.isArray(parsed)) throw new Error("DENIED_HOSTS must be a JSON array of hostnames");
+      for (const entry of parsed) {
+        const host = parseHost(entry);
+        if (host) hosts.add(host);
+        else console.error(`Invalid DENIED_HOSTS entry ignored: ${JSON.stringify(entry)}`);
       }
     } catch (error) {
       // Fail safe: keep enforcing the built-in list rather than erroring every request.
