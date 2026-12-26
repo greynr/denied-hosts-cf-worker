@@ -1,4 +1,4 @@
-# Default Denied Hosts Worker
+# cf-host-blocker
 
 Cloudflare Worker that returns HTTP 403 for requests addressed to the configured denied hostnames and passes other requests through to their origin.
 
