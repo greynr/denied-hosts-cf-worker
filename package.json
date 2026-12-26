@@ -1,5 +1,5 @@
 {
-  "name": "denied-hosts-cf-worker",
+  "name": "cf-host-blocker",
   "version": "1.1.0",
   "private": true,
   "type": "module",

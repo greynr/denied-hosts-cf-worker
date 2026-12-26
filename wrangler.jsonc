@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "denied-hosts-cf-worker",
+  "name": "cf-host-blocker",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-19",
   "vars": {
