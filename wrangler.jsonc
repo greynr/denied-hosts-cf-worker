@@ -11,10 +11,6 @@
   },
   "workers_dev": false,
   "routes": [
-    { "pattern": "dns-infinityfree.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
-    { "pattern": "dns-lamanrasmi.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
-    { "pattern": "dns-wasmer-a.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
-    { "pattern": "dns-wasmer.reaver.de5.net/*", "zone_name": "reaver.de5.net" },
     { "pattern": "fallback.cookie.kz.ci/*", "zone_name": "cookie.kz.ci" },
     { "pattern": "fallback.cookie.us.ci/*", "zone_name": "cookie.us.ci" },
     { "pattern": "fallback.ertt.de5.net/*", "zone_name": "ertt.de5.net" },
@@ -33,6 +29,10 @@
     { "pattern": "fallback.shawn.name.my/*", "zone_name": "shawn.name.my" },
     { "pattern": "fallback.shawn.pp.ua/*", "zone_name": "shawn.pp.ua" },
     { "pattern": "fallback.shawnhillary.my/*", "zone_name": "shawnhillary.my" },
-    { "pattern": "fallback.zxen.dpdns.org/*", "zone_name": "zxen.dpdns.org" }
+    { "pattern": "fallback.zxen.dpdns.org/*", "zone_name": "zxen.dpdns.org" },
+    { "pattern": "route-cats.pixels.de5.net/*", "zone_name": "pixels.de5.net" },
+    { "pattern": "route-honey.pixels.de5.net/*", "zone_name": "pixels.de5.net" },
+    { "pattern": "route-polar.pixels.de5.net/*", "zone_name": "pixels.de5.net" },
+    { "pattern": "route-turtle.pixels.de5.net/*", "zone_name": "pixels.de5.net" }
   ]
 }
