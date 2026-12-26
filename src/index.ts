@@ -4,10 +4,6 @@ export interface Env {
 }
 
 export const DEFAULT_DENIED_HOSTS: readonly string[] = [
-  "dns-infinityfree.reaver.de5.net",
-  "dns-lamanrasmi.reaver.de5.net",
-  "dns-wasmer-a.reaver.de5.net",
-  "dns-wasmer.reaver.de5.net",
   "fallback.cookie.kz.ci",
   "fallback.cookie.us.ci",
   "fallback.ertt.de5.net",
@@ -27,6 +23,10 @@ export const DEFAULT_DENIED_HOSTS: readonly string[] = [
   "fallback.shawn.pp.ua",
   "fallback.shawnhillary.my",
   "fallback.zxen.dpdns.org",
+  "route-cats.pixels.de5.net",
+  "route-honey.pixels.de5.net",
+  "route-polar.pixels.de5.net",
+  "route-turtle.pixels.de5.net",
 ];
 
 /** Lowercase, trim, and drop a trailing root dot ("Host.Example.com." -> "host.example.com"). */
